@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BQA Grade 12 English Prep | Bahrain National Exam Portal</title>
+    <meta name="description" content="Bahrain National Exam preparation portal featuring a Bento-grid dashboard, split-screen reading and grammar simulator, essay studio, 3D flashcards, and Band A–C rubric guide." />
+    <meta property="og:title" content="BQA Grade 12 English Prep | Bahrain National Exam Portal" />
+    <meta property="og:description" content="Bahrain National Exam preparation portal featuring a Bento-grid dashboard, split-screen reading and grammar simulator, essay studio, 3D flashcards, and Band A–C rubric guide." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Google Fonts: Plus Jakarta Sans, Inter, and Merriweather -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti for Celebrations -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        bahrain: {
+                            navy: '#0F172A',
+                            crimson: '#991B1B',
+                            red: '#DC2626',
+                            gold: '#D97706',
+                            amber: '#F59E0B',
+                            surface: '#F8FAFC'
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(15, 23, 42, 0.06)',
+                        'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utility & Glassmorphism Refinements */
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .font-reading {
+            font-family: 'Merriweather', serif;
+        }
+
+        /* Subtle Academic Mesh Background */
+        .mesh-bg-light {
+            background-color: #F8FAFC;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(153, 27, 27, 0.04) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(217, 119, 6, 0.05) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(15, 23, 42, 0.03) 0px, transparent 50%);
+        }
+        .mesh-bg-dark {
+            background-color: #090D16;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(153, 27, 27, 0.14) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(217, 119, 6, 0.1) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(30, 41, 59, 0.4) 0px, transparent 50%);
+        }
+
+        /* Card Hover Micro-interaction */
+        .bento-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* SVG Circular Ring Animation */
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        /* 3D Flashcard Flip */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Vocab Highlight Pill inside Reading Passage */
+        .vocab-highlight {
+            border-bottom: 2px dashed #D97706;
+            background-color: rgba(217, 119, 6, 0.1);
+            padding: 0 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .vocab-highlight:hover {
+            background-color: rgba(217, 119, 6, 0.25);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.6);
+        }
+    </style>
+</head>
+<body class="mesh-bg-light text-slate-900 dark:mesh-bg-dark dark:text-slate-100 min-h-screen flex flex-col selection:bg-bahrain-crimson selection:text-white">
+
+    <!-- ==================== TOP NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-slate-900/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-bahrain-crimson via-red-700 to-bahrain-navy flex items-center justify-center text-white shadow-md relative overflow-hidden">
+                    <span class="font-display font-extrabold text-lg tracking-tight">BQA</span>
+                    <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-bahrain-gold rounded-full border-2 border-white dark:border-slate-900"></div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">BQA English Prep</span>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200/60 dark:border-amber-700/40">
+                            Grade 12
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Bahrain National Examination Portal</p>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation Tabs -->
+            <nav class="hidden lg:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60" aria-label="Main Navigation">
+                <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 bg-white dark:bg-slate-900 text-bahrain-crimson dark:text-amber-400 shadow-sm">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button onclick="switchTab('exam')" data-tab="exam" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                    <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                    <span>Reading & Grammar</span>
+                </button>
+                <button onclick="switchTab('writing')" data-tab="writing" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                    <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                    <span>AI Essay Studio</span>
+                </button>
+                <button onclick="switchTab('vocab')" data-tab="vocab" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                    <span>C1 Flashcards</span>
+                </button>
+                <button onclick="switchTab('rubric')" data-tab="rubric" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                    <i data-lucide="award" class="w-4 h-4"></i>
+                    <span>Band A Guide</span>
+                </button>
+            </nav>
+
+            <!-- Gamification Status & Theme Switcher -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Study Streak Badge -->
+                <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200/70 dark:border-orange-800/50 text-orange-700 dark:text-orange-300" title="Daily Study Streak">
+                    <i data-lucide="flame" class="w-4 h-4 fill-orange-500 text-orange-600 animate-pulse"></i>
+                    <span id="streak-count" class="text-xs font-bold">14d</span>
+                </div>
+
+                <!-- XP Progress Pill -->
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-bahrain-gold"></i>
+                    <div class="flex flex-col">
+                        <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
+                            <span id="xp-display">2,450 XP</span>
+                            <span class="text-slate-400">Lvl 8</span>
+                        </div>
+                        <div class="w-16 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mt-0.5">
+                            <div id="xp-bar" class="h-full bg-gradient-to-r from-bahrain-gold to-bahrain-crimson rounded-full transition-all duration-500" style="width: 72%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Official BQA Portal Link -->
+                <a href="https://www.bqa.gov.bh" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-bahrain-crimson/10 hover:bg-bahrain-crimson/20 text-bahrain-crimson dark:bg-amber-500/10 dark:hover:bg-amber-500/20 dark:text-amber-400 border border-bahrain-crimson/20 dark:border-amber-500/20 text-xs font-semibold transition-colors" title="Visit Official BQA Portal (bqa.gov.bh)">
+                    <span>BQA Portal</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+
+                <!-- Download Standalone HTML -->
+                <a href="/bqa-grade-12-english-prep.html" download="bqa-grade-12-english-prep.html" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700/60 transition-colors" title="Download Standalone HTML" aria-label="Download Standalone HTML">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                </a>
+
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700/60 transition-colors" aria-label="Toggle Dark Mode">
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Horizontal Scroll Navigation -->
+        <div class="lg:hidden flex items-center gap-1.5 px-4 py-2 overflow-x-auto border-t border-slate-200/60 dark:border-slate-800/60 bg-white/60 dark:bg-slate-900/60">
+            <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-bahrain-crimson text-white">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Dashboard
+            </button>
+            <button onclick="switchTab('exam')" data-tab="exam" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+                <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i> Reading & Grammar
+            </button>
+            <button onclick="switchTab('writing')" data-tab="writing" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+                <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i> AI Essay Studio
+            </button>
+            <button onclick="switchTab('vocab')" data-tab="vocab" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+                <i data-lucide="layers" class="w-3.5 h-3.5"></i> Flashcards
+            </button>
+            <button onclick="switchTab('rubric')" data-tab="rubric" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i> Band A Guide
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ============================================================ -->
+        <!-- MODULE 1: EXECUTIVE STUDY DASHBOARD (BENTO GRID)             -->
+        <!-- ============================================================ -->
+        <section id="view-dashboard" class="tab-view space-y-6 animate-fadeIn">
+            
+            <!-- Top Bento Row: Hero Readiness Banner + National Exam Countdown -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Welcome Hero Banner (8 cols) -->
+                <div class="lg:col-span-8 bento-card relative overflow-hidden rounded-3xl bg-gradient-to-br from-bahrain-navy via-slate-900 to-bahrain-crimson text-white p-6 sm:p-8 shadow-glass border border-white/10">
+                    <!-- Decorative Subtle Geometric Bahrain Inspired Accents -->
+                    <div class="absolute top-0 right-0 w-72 h-72 bg-bahrain-gold/15 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-1/3 w-64 h-64 bg-red-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                        <div class="space-y-3 max-w-xl">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-amber-300">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                <span>BQA National Exam Cycle • Grade 12 Track</span>
+                            </div>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                                Welcome! You're on track for <span class="text-amber-400 underline decoration-amber-400/40 underline-offset-4">Band A</span>.
+                            </h1>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Your diagnostic accuracy rose <span class="text-emerald-400 font-semibold">+6.4%</span> this week. Complete one timed C1 Reading Comprehension passage today to lock in your 15-day streak.
+                            </p>
+                            <div class="pt-2 flex flex-wrap items-center gap-3">
+                                <button onclick="switchTab('exam')" class="px-5 py-2.5 rounded-xl bg-white text-bahrain-navy hover:bg-amber-50 font-semibold text-sm shadow-lg transition-all flex items-center gap-2 group">
+                                    <span>Resume Smart Practice</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                                <button onclick="switchTab('writing')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-medium text-sm transition-all flex items-center gap-2">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+                                    <span>Score an Essay</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Readiness Circular Gauge -->
+                        <div class="shrink-0 flex flex-col items-center justify-center bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-4 sm:p-5">
+                            <div class="relative w-28 h-28 flex items-center justify-center">
+                                <svg class="w-28 h-28" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="8" />
+                                    <circle id="hero-readiness-ring" class="progress-ring-circle" cx="50" cy="50" r="42" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="58" />
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                    <span id="hero-readiness-val" class="text-2xl font-extrabold font-display">78%</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-amber-300 font-semibold">Readiness</span>
+                                </div>
+                            </div>
+                            <span class="mt-2 text-xs font-semibold text-slate-200">Target: ≥ 85% (Band A)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- National Exam Countdown Card (4 cols) -->
+                <div class="lg:col-span-4 bento-card rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-6 shadow-glass dark:shadow-glass-dark border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/60 text-bahrain-crimson dark:text-red-400 flex items-center justify-center">
+                                    <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+                                </div>
+                                <h2 class="font-bold text-base">National Exam Date</h2>
+                            </div>
+                            <button onclick="toggleDateEditor()" class="text-xs font-semibold text-bahrain-crimson dark:text-amber-400 hover:underline flex items-center gap-1">
+                                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Customize
+                            </button>
+                        </div>
+
+                        <!-- Date Picker Drawer (Hidden by default) -->
+                        <div id="date-editor-box" class="hidden mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Set Your BQA Exam Date:</label>
+                            <div class="flex gap-2">
+                                <input type="date" id="custom-exam-date" class="flex-1 text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-bahrain-crimson">
+                                <button onclick="saveExamDate()" class="px-3 py-1.5 rounded-lg bg-bahrain-crimson text-white text-xs font-semibold hover:bg-red-800">Save</button>
+                            </div>
+                        </div>
+
+                        <p id="exam-date-label" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ministry Official Window • Manama, BH</p>
+                    </div>
+
+                    <!-- Countdown Blocks -->
+                    <div class="grid grid-cols-3 gap-2.5 my-4">
+                        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 p-3 text-center">
+                            <span id="cd-days" class="block text-2xl sm:text-3xl font-extrabold font-display text-bahrain-crimson dark:text-red-400">42</span>
+                            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide">Days</span>
+                        </div>
+                        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 p-3 text-center">
+                            <span id="cd-hours" class="block text-2xl sm:text-3xl font-extrabold font-display text-slate-800 dark:text-white">14</span>
+                            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide">Hours</span>
+                        </div>
+                        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 p-3 text-center">
+                            <span id="cd-mins" class="block text-2xl sm:text-3xl font-extrabold font-display text-bahrain-gold">38</span>
+                            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide">Mins</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <span class="text-slate-500 dark:text-slate-400">Paper 1 & 2 Duration:</span>
+                        <span class="font-semibold text-slate-800 dark:text-slate-200">2h 30m Total</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Bento Row: 4 BQA Skill Mastery Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Skill 1: Reading Comprehension -->
+                <div onclick="switchTab('exam')" class="bento-card cursor-pointer rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-5 shadow-glass dark:shadow-glass-dark border border-slate-200/80 dark:border-slate-800 flex items-center justify-between group">
+                    <div class="space-y-1.5">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Paper 1 • 35%</span>
+                        <h3 class="font-bold text-base group-hover:text-bahrain-crimson dark:group-hover:text-amber-400 transition-colors">Reading Comp.</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Inference & C1 Texts</p>
+                        <div class="pt-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                            <span>Band A Pace</span>
+                            <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </div>
+                    <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                        <svg class="w-16 h-16" viewBox="0 0 64 64">
+                            <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" class="text-slate-100 dark:text-slate-800" stroke-width="6" />
+                            <circle id="ring-reading" class="progress-ring-circle text-emerald-500" cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="26" />
+                        </svg>
+                        <span id="val-reading" class="absolute text-sm font-extrabold">84%</span>
+                    </div>
+                </div>
+
+                <!-- Skill 2: Grammar & Use of English -->
+                <div onclick="switchTab('exam')" class="bento-card cursor-pointer rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-5 shadow-glass dark:shadow-glass-dark border border-slate-200/80 dark:border-slate-800 flex items-center justify-between group">
+                    <div class="space-y-1.5">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">Paper 1 • 25%</span>
+                        <h3 class="font-bold text-base group-hover:text-bahrain-crimson dark:group-hover:text-amber-400 transition-colors">Use of English</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Conditionals & Modals</p>
+                        <div class="pt-1 text-xs font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                            <span>+4% this week</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </div>
+                    <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                        <svg class="w-16 h-16" viewBox="0 0 64 64">
+                            <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" class="text-slate-100 dark:text-slate-800" stroke-width="6" />
+                            <circle id="ring-grammar" class="progress-ring-circle text-bahrain-gold" cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="42" />
+                        </svg>
+                        <span id="val-grammar" class="absolute text-sm font-extrabold">74%</span>
+                    </div>
+                </div>
+
+                <!-- Skill 3: Academic Essay Writing -->
+                <div onclick="switchTab('writing')" class="bento-card cursor-pointer rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-5 shadow-glass dark:shadow-glass-dark border border-slate-200/80 dark:border-slate-800 flex items-center justify-between group">
+                    <div class="space-y-1.5">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-red-50 text-bahrain-crimson dark:bg-red-950/60 dark:text-red-300">Paper 2 • 25%</span>
+                        <h3 class="font-bold text-base group-hover:text-bahrain-crimson dark:group-hover:text-amber-400 transition-colors">Essay Writing</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Discursive & Reports</p>
+                        <div class="pt-1 text-xs font-semibold text-bahrain-crimson dark:text-red-400 flex items-center gap-1">
+                            <span>Focus Area</span>
+                            <i data-lucide="target" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </div>
+                    <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                        <svg class="w-16 h-16" viewBox="0 0 64 64">
+                            <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" class="text-slate-100 dark:text-slate-800" stroke-width="6" />
+                            <circle id="ring-writing" class="progress-ring-circle text-bahrain-crimson" cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="52" />
+                        </svg>
+                        <span id="val-writing" class="absolute text-sm font-extrabold">68%</span>
+                    </div>
+                </div>
+
+                <!-- Skill 4: Vocabulary & Idioms -->
+                <div onclick="switchTab('vocab')" class="bento-card cursor-pointer rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-5 shadow-glass dark:shadow-glass-dark border border-slate-200/80 dark:border-slate-800 flex items-center justify-between group">
+                    <div class="space-y-1.5">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">Lexical • 15%</span>
+                        <h3 class="font-bold text-base group-hover:text-bahrain-crimson dark:group-hover:text-amber-400 transition-colors">Vocab & Idioms</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">B2/C1 Collocations</p>
+                        <div class="pt-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
+                            <span id="mastered-vocab-badge">42/50 Mastered</span>
+                        </div>
+                    </div>
+                    <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                        <svg class="w-16 h-16" viewBox="0 0 64 64">
+                            <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" class="text-slate-100 dark:text-slate-800" stroke-width="6" />
+                            <circle id="ring-vocab" class="progress-ring-circle text-indigo-500" cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="22" />
+                        </svg>
+                        <span id="val-vocab" class="absolute text-sm font-extrabold">86%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bento Row: Weekly Study Activity Chart + Interactive Prep Checklist -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Weekly Study Activity Bar Chart (7 cols) -->
+                <div class="lg:col-span-7 bento-card rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-6 shadow-glass dark:shadow-glass-dark border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                        <div>
+                            <h3 class="font-bold text-lg">Weekly Study Momentum</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Minutes focused on BQA Past Papers & Drills</p>
+                        </div>
+                        <div class="flex items-center gap-4 text-xs">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-bahrain-crimson"></span>
+                                <span class="text-slate-600 dark:text-slate-300 font-medium">Completed</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-bahrain-gold"></span>
+                                <span class="text-slate-600 dark:text-slate-300 font-medium">Goal (45m)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clean Responsive Bar Visualization -->
+                    <div class="relative h-48 flex items-end justify-between gap-2 sm:gap-4 pt-6 px-2 border-b border-slate-200 dark:border-slate-800">
+                        <!-- 45m Target Dashed Line -->
+                        <div class="absolute left-0 right-0 bottom-[60%] border-t border-dashed border-amber-500/60 pointer-events-none flex justify-end">
+                            <span class="text-[10px] font-semibold text-amber-600 dark:text-amber-400 -mt-4 bg-white dark:bg-slate-900 px-1">45m target</span>
+                        </div>
+
+                        <!-- Bars populated via JS or clean markup -->
+                        <div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
+                            <span class="text-[11px] font-bold opacity-0 group-hover:opacity-100 transition-opacity text-slate-700 dark:text-slate-200">50m</span>
+                            <div class="w-full max-w-[38px] bg-gradient-to-t from-bahrain-crimson to-red-500 rounded-t-xl transition-all duration-500 group-hover:brightness-110" style="height: 68%"></div>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
+                            <span class="text-[11px] font-bold opacity-0 group-hover:opacity-100 transition-opacity text-slate-700 dark:text-slate-200">35m</span>
+                            <div class="w-full max-w-[38px] bg-slate-200 dark:bg-slate-700 rounded-t-xl transition-all duration-500 group-hover:bg-bahrain-gold" style="height: 48%"></div>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
+                            <span class="text-[11px] font-bold opacity-0 group-hover:opacity-100 transition-opacity text-slate-700 dark:text-slate-200">65m</span>
+                            <div class="w-full max-w-[38px] bg-gradient-to-t from-bahrain-crimson to-red-500 rounded-t-xl transition-all duration-500 group-hover:brightness-110" style="height: 88%"></div>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
+                            <span class="text-[11px] font-bold opacity-0 group-hover:opacity-100 transition-opacity text-slate-700 dark:text-slate-200">48m</span>
+                            <div class="w-full max-w-[38px] bg-gradient-to-t from-bahrain-crimson to-red-500 rounded-t-xl transition-all duration-500 group-hover:brightness-110" style="height: 64%"></div>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
+                            <span class="text-[11px] font-bold opacity-0 group-hover:opacity-100 transition-opacity text-slate-700 dark:text-slate-200">72m</span>
+                            <div class="w-full max-w-[38px] bg-gradient-to-t from-bahrain-crimson to-red-500 rounded-t-xl transition-all duration-500 group-hover:brightness-110" style="height: 95%"></div>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
+                            <span class="text-[11px] font-bold opacity-0 group-hover:opacity-100 transition-opacity text-slate-700 dark:text-slate-200">40m</span>
+                            <div class="w-full max-w-[38px] bg-slate-200 dark:bg-slate-700 rounded-t-xl transition-all duration-500 group-hover:bg-bahrain-gold" style="height: 54%"></div>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
+                            <span class="text-[11px] font-bold text-bahrain-gold">55m</span>
+                            <div class="w-full max-w-[38px] bg-gradient-to-t from-bahrain-gold to-amber-400 rounded-t-xl shadow-md transition-all duration-500" style="height: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between px-2 pt-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        <span class="flex-1 text-center">Sun</span>
+                        <span class="flex-1 text-center">Mon</span>
+                        <span class="flex-1 text-center">Tue</span>
+                        <span class="flex-1 text-center">Wed</span>
+                        <span class="flex-1 text-center">Thu</span>
+                        <span class="flex-1 text-center">Fri</span>
+                        <span class="flex-1 text-center text-bahrain-gold font-bold">Today</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Focus Checklist (5 cols) -->
+                <div class="lg:col-span-5 bento-card rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-6 shadow-glass dark:shadow-glass-dark border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="font-bold text-lg">Exam Sprint Checklist</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Earn +50 XP per completed milestone</p>
+                            </div>
+                            <span id="checklist-progress" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">2/4 Done</span>
+                        </div>
+
+                        <ul id="focus-checklist" class="space-y-2.5">
+                            <!-- Rendered dynamically via JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Add Custom Task Input -->
+                    <form onsubmit="addChecklistItem(event)" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex gap-2">
+                        <input type="text" id="new-task-input" placeholder="Add a custom study goal..." class="flex-1 text-xs rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-bahrain-crimson">
+                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-bahrain-navy dark:bg-bahrain-crimson text-white text-xs font-semibold hover:opacity-90 transition-opacity">
+                            Add
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- MODULE 2: INTERACTIVE READING & GRAMMAR SIMULATOR            -->
+        <!-- ============================================================ -->
+        <section id="view-exam" class="tab-view hidden space-y-6">
+            <!-- Top Simulator Control Bar -->
+            <div class="rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-4 shadow-glass border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-lg bg-bahrain-crimson text-white text-xs font-bold tracking-wide uppercase">Paper 1 Simulator</span>
+                    <div>
+                        <h2 class="font-bold text-base sm:text-lg">BQA Grade 12 Reading & Use of English</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Click <span class="text-amber-600 dark:text-amber-400 font-semibold underline decoration-dashed">highlighted words</span> in the passage for instant C1 definitions & Arabic context.</p>
+                    </div>
+                </div>
+
+                <!-- Passage Switcher & Exam Timer -->
+                <div class="flex items-center gap-3">
+                    <select id="passage-selector" onchange="loadPassage(this.value)" class="text-xs sm:text-sm font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-bahrain-crimson">
+                        <option value="0">Passage 1: Sustainable Urbanism in the Gulf</option>
+                        <option value="1">Passage 2: Generative AI & Academic Integrity</option>
+                    </select>
+
+                    <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-mono text-sm font-bold">
+                        <i data-lucide="timer" class="w-4 h-4 text-amber-400"></i>
+                        <span id="exam-timer">25:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Split-Screen Reader & Questions -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- LEFT PANE: Reading Passage with Interactive Vocab Popover -->
+                <div class="lg:col-span-6 rounded-3xl bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-glass dark:shadow-glass-dark border border-slate-200/80 dark:border-slate-800 relative">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-5">
+                        <span id="passage-tag" class="text-xs font-bold uppercase tracking-wider text-bahrain-crimson dark:text-amber-400">Text A • Environmental Architecture</span>
+                        <span class="text-xs text-slate-400">~380 Words • CEFR C1</span>
+                    </div>
+
+                    <h3 id="passage-title" class="font-display font-extrabold text-xl sm:text-2xl mb-4 text-slate-900 dark:text-white leading-snug">
+                        Reimagining Gulf Cities: Bioclimatic Architecture in the 21st Century
+                    </h3>
+
+                    <div id="passage-body" class="font-reading text-sm sm:text-[15.5px] leading-[1.85] text-slate-700 dark:text-slate-300 space-y-4">
+                        <!-- Injected dynamically via JS -->
+                    </div>
+
+                    <!-- Floating Vocabulary Definition Drawer -->
+                    <div id="vocab-popover" class="hidden mt-6 p-4 rounded-2xl bg-amber-50/95 dark:bg-slate-800 border border-amber-300/80 dark:border-amber-600/50 shadow-lg transition-all">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span id="vp-word" class="font-display font-bold text-base text-bahrain-navy dark:text-amber-300">mitigate</span>
+                                    <span id="vp-pos" class="text-[11px] italic px-2 py-0.5 rounded bg-amber-200/60 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200">verb</span>
+                                    <span id="vp-arabic" class="text-sm font-bold text-bahrain-crimson dark:text-red-400 mr-2" dir="rtl">يُخفف / يحد من</span>
+                                </div>
+                                <p id="vp-def" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 mt-1.5">To make something less severe, serious, or painful.</p>
+                                <p id="vp-tip" class="text-xs text-amber-800 dark:text-amber-300/90 mt-1 font-medium">💡 BQA Exam Tip: Often paired with "impact", "risks", or "effects" in Band A essays.</p>
+                            </div>
+                            <button onclick="closeVocabPopover()" class="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT PANE: BQA Multiple-Choice & Use of English Questions -->
+                <div class="lg:col-span-6 rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl p-6 sm:p-8 shadow-glass dark:shadow-glass-dark border border-slate-200/80 dark:border-slate-800 space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                        <div>
+                            <h3 class="font-bold text-lg">Comprehension & Grammar Items</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Select the best answer based on BQA marking criteria</p>
+                        </div>
+                        <span id="quiz-score-pill" class="hidden px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+                            Score: 0/5
+                        </span>
+                    </div>
+
+                    <div id="questions-container" class="space-y-6">
+                        <!-- Questions injected via JS -->
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="resetExam()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                            Reset Answers
+                        </button>
+                        <button onclick="gradeExam()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-bahrain-crimson to-red-700 text-white text-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>Submit & Grade Paper</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- MODULE 3: AI ESSAY & WRITING STUDIO (BQA RUBRIC EVALUATOR)   -->
+        <!-- ============================================================ -->
+        <section id="view-writing" class="tab-view hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left 8 Cols: Writing Workspace -->
+                <div class="lg:col-span-8 rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl p-6 sm:p-8 shadow-glass dark:shadow-glass-dark border border-slate-200/80 dark:border-slate-800 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-bahrain-crimson dark:text-amber-400">Paper 2 • Extended Writing (250–300 Words)</span>
+                            <h2 class="font-bold text-xl mt-0.5">BQA Academic Writing Studio</h2>
+                        </div>
+                        <select id="essay-prompt-select" onchange="changeEssayPrompt(this.value)" class="text-xs sm:text-sm font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 max-w-full">
+                            <option value="0">Task 1: Discursive Essay (Technology & Youth)</option>
+                            <option value="1">Task 2: Argumentative Essay (Renewable Energy in Bahrain)</option>
+                            <option value="2">Task 3: Formal Report (School Digital Wellness)</option>
+                        </select>
+                    </div>
+
+                    <!-- Prompt Box -->
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border-l-4 border-bahrain-crimson">
+                        <p id="essay-prompt-text" class="text-sm font-medium text-slate-800 dark:text-slate-200 leading-relaxed">
+                            "While artificial intelligence tools offer unprecedented convenience for secondary school students, over-reliance on them threatens critical thinking skills." To what extent do you agree or disagree with this statement? Support your argument with clear reasons and relevant examples.
+                        </p>
+                    </div>
+
+                    <!-- Toolbar: Word Count, Sample Starter, Timer -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">
+                                Words: <span id="word-count" class="text-bahrain-crimson dark:text-amber-400 font-bold">0</span> / 250 min
+                            </span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">
+                                Sentences: <span id="sentence-count" class="font-bold">0</span>
+                            </span>
+                        </div>
+                        <button onclick="insertBandASample()" class="text-bahrain-crimson dark:text-amber-400 font-semibold hover:underline flex items-center gap-1">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Load Band-A Sample Draft
+                        </button>
+                    </div>
+
+                    <!-- Textarea -->
+                    <textarea id="essay-editor" oninput="updateEssayStats()" rows="11" placeholder="Begin drafting your introduction here. Remember to include a clear thesis statement, cohesive linkers (e.g., Furthermore, Conversely, Notwithstanding), and formal academic vocabulary..." class="w-full rounded-2xl bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-700 p-4 sm:p-5 text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-bahrain-crimson resize-y"></textarea>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <button onclick="clearEssay()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                            Clear Draft
+                        </button>
+                        <button onclick="analyzeEssay()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-bahrain-navy to-bahrain-crimson text-white text-sm font-bold shadow-lg hover:opacity-95 transition-all flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+                            <span>Analyze & Score Draft (BQA Rubric)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right 4 Cols: Rubric Checklist & AI Evaluation Feedback -->
+                <div class="lg:col-span-4 space-y-6">
+                    
+                    <!-- Interactive BQA Band Descriptor Checklist -->
+                    <div class="rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl p-6 shadow-glass dark:shadow-glass-dark border border-slate-200/80 dark:border-slate-800">
+                        <h3 class="font-bold text-base mb-1">Band A Self-Check</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Verify these 4 BQA assessment pillars before submitting:</p>
+                        
+                        <div class="space-y-3 text-xs">
+                            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 cursor-pointer">
+                                <input type="checkbox" class="mt-0.5 rounded text-bahrain-crimson focus:ring-bahrain-crimson">
+                                <div>
+                                    <span class="font-bold block text-slate-800 dark:text-slate-200">1. Task Achievement</span>
+                                    <span class="text-slate-500 dark:text-slate-400">Clear thesis + 250–300 words addressing all parts of the prompt.</span>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 cursor-pointer">
+                                <input type="checkbox" class="mt-0.5 rounded text-bahrain-crimson focus:ring-bahrain-crimson">
+                                <div>
+                                    <span class="font-bold block text-slate-800 dark:text-slate-200">2. Coherence & Cohesion</span>
+                                    <span class="text-slate-500 dark:text-slate-400">Logical paragraphing with C1 discourse markers (Moreover, Nonetheless).</span>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 cursor-pointer">
+                                <input type="checkbox" class="mt-0.5 rounded text-bahrain-crimson focus:ring-bahrain-crimson">
+                                <div>
+                                    <span class="font-bold block text-slate-800 dark:text-slate-200">3. Lexical Resource</span>
+                                    <span class="text-slate-500 dark:text-slate-400">Precise academic collocations; zero informal slang or contractions.</span>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 cursor-pointer">
+                                <input type="checkbox" class="mt-0.5 rounded text-bahrain-crimson focus:ring-bahrain-crimson">
+                                <div>
+                                    <span class="font-bold block text-slate-800 dark:text-slate-200">4. Grammatical Range</span>
+                                    <span class="text-slate-500 dark:text-slate-400">Mix of complex clauses, passive voice, and accurate punctuation.</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Evaluation Output Card -->
+                    <div id="essay-result-card" class="rounded-3xl bg-gradient-to-br from-slate-900 to-bahrain-navy text-white p-6 shadow-glass border border-white/10">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">BQA Rubric Diagnostic</span>
+                            <i data-lucide="cpu" class="w-4 h-4 text-amber-400"></i>
+                        </div>
+                        
+                        <div id="essay-feedback-placeholder" class="text-xs text-slate-300 leading-relaxed py-4">
+                            Write or load a sample essay on the left and click <strong class="text-white">"Analyze & Score Draft"</strong> to receive an instant breakdown of your estimated BQA Band, lexical sophistication, and cohesive devices.
+                        </div>
+
+                        <div id="essay-feedback-results" class="hidden space-y-4">
+                            <div class="flex items-center justify-between bg-white/10 rounded-2xl p-3.5">
+                                <div>
+                                    <span class="text-[11px] text-slate-300 block">Estimated Grade</span>
+                                    <span id="eval-band" class="text-2xl font-extrabold font-display text-amber-400">Band A (6/6)</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[11px] text-slate-300 block">Rubric Score</span>
+                                    <span id="eval-score" class="text-xl font-bold text-emerald-400">92%</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-300">Cohesive Linkers Detected:</span>
+                                    <span id="eval-linkers" class="font-bold text-amber-300">5</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-300">Academic C1 Vocabulary:</span>
+                                    <span id="eval-vocab" class="font-bold text-emerald-300">8 words</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-300">Avg. Sentence Length:</span>
+                                    <span id="eval-sent-len" class="font-bold text-white">19 words</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200 leading-relaxed" id="eval-advice">
+                                Strong academic register and balanced argumentation.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- MODULE 4: HIGH-FREQUENCY BQA C1 VOCABULARY FLASHCARDS        -->
+        <!-- ============================================================ -->
+        <section id="view-vocab" class="tab-view hidden space-y-6">
+            <div class="max-w-3xl mx-auto space-y-6">
+                <!-- Header & Filter Controls -->
+                <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-6 shadow-glass border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-bahrain-gold">Spaced-Repetition Deck</span>
+                        <h2 class="font-bold text-xl">BQA High-Frequency C1 Vocabulary</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Click the card to flip for pronunciation, Arabic meaning, and exam context.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="card-counter" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Card 1 of 8</span>
+                    </div>
+                </div>
+
+                <!-- 3D Flip Card Container -->
+                <div class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer" onclick="flipFlashcard()">
+                    <div id="flashcard-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        
+                        <!-- FRONT FACE -->
+                        <div class="absolute inset-0 backface-hidden rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200/90 dark:border-slate-800 shadow-glass dark:shadow-glass-dark p-8 flex flex-col items-center justify-center text-center">
+                            <span id="fc-category" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 mb-4">Academic Verb • C1</span>
+                            <h3 id="fc-word" class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-tight">Exacerbate</h3>
+                            <p id="fc-phonetic" class="text-sm text-slate-400 font-mono mt-2">/ɪɡˈzæs.ə.beɪt/</p>
+                            <div class="mt-8 flex items-center gap-2 text-xs font-semibold text-bahrain-crimson dark:text-amber-400">
+                                <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                                <span>Tap card to reveal meaning & example</span>
+                            </div>
+                        </div>
+
+                        <!-- BACK FACE -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-gradient-to-br from-bahrain-navy to-slate-900 text-white border border-white/10 shadow-glass p-8 flex flex-col justify-between">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                                <span id="fc-word-back" class="font-display font-bold text-xl text-amber-400">Exacerbate</span>
+                                <span id="fc-arabic" class="text-lg font-bold text-white" dir="rtl">يُفاقم / يزيد الأمر سوءاً</span>
+                            </div>
+
+                            <div class="space-y-4 my-auto">
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Definition</span>
+                                    <p id="fc-def" class="text-sm sm:text-base text-slate-100 mt-1">To make a problem, bad situation, or negative feeling worse.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                                    <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">BQA Band A Example Sentence</span>
+                                    <p id="fc-example" class="text-xs sm:text-sm italic text-slate-200 mt-1">"Unchecked urban sprawl can exacerbate traffic congestion and strain municipal infrastructure."</p>
+                                </div>
+                            </div>
+
+                            <div class="text-center text-[11px] text-slate-400">Click anywhere to flip back</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spaced-Repetition Controls -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="prevCard()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold flex items-center gap-1.5 hover:bg-slate-50 dark:hover:bg-slate-800">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i> Previous
+                    </button>
+
+                    <div class="flex items-center gap-3">
+                        <button onclick="markCardStatus(false)" class="px-4 py-2.5 rounded-xl bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-300/60 dark:border-amber-700/50 text-xs font-bold flex items-center gap-1.5 hover:opacity-90">
+                            <i data-lucide="clock" class="w-4 h-4"></i> Needs Review
+                        </button>
+                        <button onclick="markCardStatus(true)" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-md hover:bg-emerald-700">
+                            <i data-lucide="check" class="w-4 h-4"></i> Mastered (+25 XP)
+                        </button>
+                    </div>
+
+                    <button onclick="nextCard()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold flex items-center gap-1.5 hover:bg-slate-50 dark:hover:bg-slate-800">
+                        Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- MODULE 5: BQA BAND A–F & 1–6 RUBRIC REFERENCE GUIDE          -->
+        <!-- ============================================================ -->
+        <section id="view-rubric" class="tab-view hidden space-y-6">
+            <div class="rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl p-6 sm:p-8 shadow-glass dark:shadow-glass-dark border border-slate-200/80 dark:border-slate-800 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div class="max-w-2xl">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-bahrain-crimson dark:bg-red-950/60 dark:text-red-300">Official Marking Standards</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-2">How to Jump from Band C to Band A</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                            The Bahrain Education &amp; Training Quality Authority (BQA) evaluates Grade 12 English across 6 performance levels. Compare the exact descriptors below.
+                        </p>
+                    </div>
+                    <a href="https://www.bqa.gov.bh" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-bahrain-crimson hover:bg-red-800 text-white text-xs font-bold shadow-sm transition-colors">
+                        <span>Official BQA Portal</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+
+                <!-- Responsive Rubric Comparison Table -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-100/90 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700">
+                                <th class="p-4 font-bold">BQA Band</th>
+                                <th class="p-4 font-bold">Reading & Inference</th>
+                                <th class="p-4 font-bold">Writing & Cohesion</th>
+                                <th class="p-4 font-bold">Grammar & Lexis</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                            <tr class="bg-emerald-50/40 dark:bg-emerald-950/20">
+                                <td class="p-4 font-extrabold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                                    Band A (Level 6)<br><span class="text-[11px] font-medium text-slate-500">85% – 100%</span>
+                                </td>
+                                <td class="p-4 text-slate-700 dark:text-slate-300">Distinguishes subtle author tone, implicit bias, and complex C1 arguments effortlessly.</td>
+                                <td class="p-4 text-slate-700 dark:text-slate-300">Seamless paragraph transitions; persuasive, nuanced thesis with zero structural flaws.</td>
+                                <td class="p-4 text-slate-700 dark:text-slate-300">Consistent use of inversion, passive structures, and precise C1 academic collocations.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-extrabold text-amber-600 dark:text-amber-400 whitespace-nowrap">
+                                    Band B (Level 5)<br><span class="text-[11px] font-medium text-slate-500">75% – 84%</span>
+                                </td>
+                                <td class="p-4 text-slate-700 dark:text-slate-300">Grasps main ideas and most implied meanings; occasional hesitation on dense idioms.</td>
+                                <td class="p-4 text-slate-700 dark:text-slate-300">Clear organization and logical progression; relies on standard linkers (However, Firstly).</td>
+                                <td class="p-4 text-slate-700 dark:text-slate-300">Good control of complex sentences; minor errors in prepositions or article usage.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-extrabold text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                                    Band C (Level 4)<br><span class="text-[11px] font-medium text-slate-500">65% – 74%</span>
+                                </td>
+                                <td class="p-4 text-slate-700 dark:text-slate-300">Understands explicit facts directly stated in the text; struggles with inference questions.</td>
+                                <td class="p-4 text-slate-700 dark:text-slate-300">Addresses the prompt adequately but ideas may feel repetitive or under-developed.</td>
+                                <td class="p-4 text-slate-700 dark:text-slate-300">Relies mostly on simple/compound sentences; noticeable tense shifts under exam pressure.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Expandable Examiner Tips Accordions -->
+                <div class="space-y-3 pt-2">
+                    <h3 class="font-bold text-lg">Examiner Insider Strategies</h3>
+                    
+                    <details class="group rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 cursor-pointer" open>
+                        <summary class="font-bold text-sm flex items-center justify-between list-none">
+                            <span>1. Eliminate "Trap" Distractors in Paper 1 Multiple Choice</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                            BQA reading distractors often copy exact keywords from the passage while reversing the meaning with words like <em>"rarely," "solely,"</em> or <em>"failed to."</em> Always match the underlying idea using synonyms rather than surface word-matching.
+                        </p>
+                    </details>
+
+                    <details class="group rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 cursor-pointer">
+                        <summary class="font-bold text-sm flex items-center justify-between list-none">
+                            <span>2. The "PEEL" Paragraph Formula for Band A Essays</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                            Structure every body paragraph around <strong>P</strong>oint (topic sentence), <strong>E</strong>xplanation (elaborate why), <strong>E</strong>xample (real-world Bahrain or global context), and <strong>L</strong>ink (connect back to your thesis). This guarantees full marks in Coherence & Cohesion.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/60 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <p class="font-medium">&copy; 2026 Mourad Bejaoui. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://www.bqa.gov.bh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-bahrain-crimson dark:text-amber-400 hover:underline">
+                    <span>Education &amp; Training Quality Authority (BQA) Portal</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl border border-white/10">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 dark:text-bahrain-crimson"></i>
+            <span id="toast-message" class="text-xs font-bold">+50 XP Earned!</span>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        // --- 1. STATE & INITIALIZATION ---
+        const state = {
+            xp: 2450,
+            streak: 14,
+            masteredVocab: 42,
+            examDate: new Date(Date.now() + 42 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            checklist: [
+                { id: 1, text: "Complete Passage 1: Bioclimatic Architecture", done: true },
+                { id: 2, text: "Review 10 C1 Academic Collocations", done: true },
+                { id: 3, text: "Score ≥ 80% on Paper 1 Grammar Simulator", done: false },
+                { id: 4, text: "Draft a 250-word Discursive Essay in Studio", done: false }
+            ],
+            currentPassageIdx: 0,
+            userAnswers: {},
+            currentCardIdx: 0,
+            isCardFlipped: false
+        };
+
+        // --- 2. DATASET: READING PASSAGES & BQA QUESTIONS ---
+        const passages = [
+            {
+                tag: "Text A • Environmental Architecture",
+                title: "Reimagining Gulf Cities: Bioclimatic Architecture in the 21st Century",
+                paragraphs: [
+                    "For decades, rapid urbanization across the Arabian Gulf relied heavily on glass-clad skyscrapers that demanded immense energy for mechanical cooling. Today, however, a new generation of architects in Bahrain and neighboring states is turning toward <span class='vocab-highlight' onclick=\"showVocab('bioclimatic')\">bioclimatic</span> design—an approach that harmonizes modern engineering with ancestral desert wisdom.",
+                    "Historically, traditional Bahraini courtyard houses utilized wind towers, known as <em>barjeel</em>, alongside thick coral-stone walls to <span class='vocab-highlight' onclick=\"showVocab('mitigate')\">mitigate</span> extreme summer heat passively. Contemporary urban planners are reinterpreting these principles through parametric shading facades and shaded pedestrian corridors that lower ambient temperatures by up to six degrees Celsius.",
+                    "Crucially, this shift is not merely aesthetic; it represents an economic and ecological <span class='vocab-highlight' onclick=\"showVocab('imperative')\">imperative</span>. By curbing peak electricity consumption and fostering walkable microclimates, Gulf cities are demonstrating that high-density modernity need not come at the expense of environmental stewardship."
+                ],
+                vocab: {
+                    bioclimatic: { pos: "adjective", arabic: "مناخي حيوي", def: "Relating to the interrelation of climate and the activities of living organisms in architectural design.", tip: "Great C1 term for essays on sustainability and urban planning." },
+                    mitigate: { pos: "verb", arabic: "يُخفف / يحد من", def: "To make something less severe, serious, or painful.", tip: "Often paired with 'impact', 'risks', or 'effects' in Band A essays." },
+                    imperative: { pos: "noun", arabic: "ضرورة حتمية", def: "An essential or urgent thing that demands immediate attention.", tip: "Stronger synonym for 'necessity' or 'priority'." }
+                },
+                questions: [
+                    {
+                        id: "q1",
+                        type: "Reading Inference",
+                        question: "1. What is the primary shift in Gulf architecture described in the passage?",
+                        options: [
+                            "Abandoning modern engineering in favor of historic coral-stone construction.",
+                            "Integrating traditional passive cooling concepts with contemporary urban design.",
+                            "Replacing all skyscrapers with low-rise courtyard residences.",
+                            "Increasing mechanical cooling capacity to combat rising temperatures."
+                        ],
+                        correct: 1,
+                        explanation: "Paragraphs 1 & 2 explain that architects are 'reinterpreting' traditional passive cooling principles (like wind towers) using modern parametric engineering."
+                    },
+                    {
+                        id: "q2",
+                        type: "Vocabulary in Context",
+                        question: "2. In paragraph 3, the word 'curbing' is closest in meaning to:",
+                        options: ["accelerating", "restraining", "measuring", "ignoring"],
+                        correct: 1,
+                        explanation: "'Curbing peak electricity consumption' means restraining or limiting excessive energy use."
+                    },
+                    {
+                        id: "q3",
+                        type: "Use of English (Grammar)",
+                        question: "3. Had traditional builders not utilized wind towers, indoor temperatures _______ unbearable during summer.",
+                        options: ["will be", "would have been", "had been", "were being"],
+                        correct: 1,
+                        explanation: "This is an inverted Third Conditional ('Had + subject + past participle'), requiring 'would have + past participle' in the main clause."
+                    },
+                    {
+                        id: "q4",
+                        type: "Author's Tone",
+                        question: "4. Which phrase best describes the author's attitude toward bioclimatic urbanism?",
+                        options: [
+                            "Skeptical of its financial viability",
+                            "Nostalgic for pre-industrial life",
+                            "Optimistic and approving of its dual ecological and economic value",
+                            "Indifferent to modern architectural trends"
+                        ],
+                        correct: 2,
+                        explanation: "The author highlights that it is an 'economic and ecological imperative' and praises how cities demonstrate environmental stewardship."
+                    }
+                ]
+            },
+            {
+                tag: "Text B • Digital Pedagogy",
+                title: "Generative AI in Secondary Classrooms: Catalyst or Crutch?",
+                paragraphs: [
+                    "The proliferation of generative artificial intelligence has sparked vigorous debate among educators worldwide. Proponents argue that adaptive AI tutors can <span class='vocab-highlight' onclick=\"showVocab('democratize')\">democratize</span> personalized feedback, enabling students to refine complex essays at their own pace.",
+                    "Conversely, critics warn that uncritical reliance on automated drafting tools risks <span class='vocab-highlight' onclick=\"showVocab('eroding')\">eroding</span> foundational analytical skills. When learners bypass the struggle of structuring an argument independently, they forfeit the cognitive growth that genuine writing fosters.",
+                    "Consequently, forward-thinking curricula are shifting assessment paradigms—emphasizing oral defenses, in-class synthesis, and transparent AI citation rather than <span class='vocab-highlight' onclick=\"showVocab('outright')\">outright</span> prohibition."
+                ],
+                vocab: {
+                    democratize: { pos: "verb", arabic: "يجعله متاحاً للجميع", def: "To make something accessible to everyone rather than a privileged few.", tip: "High-scoring verb for technology & education essays." },
+                    eroding: { pos: "verb", arabic: "يُضعف تدريجياً", def: "Gradually destroying or diminishing a skill, right, or standard.", tip: "Collocates well with 'trust', 'skills', and 'standards'." },
+                    outright: { pos: "adjective", arabic: "تام / مطلق", def: "Complete, total, and without reservation.", tip: "Useful collocation: 'outright ban' or 'outright prohibition'." }
+                },
+                questions: [
+                    {
+                        id: "q1",
+                        type: "Reading Comprehension",
+                        question: "1. According to critics, what is the main danger of over-relying on AI drafting tools?",
+                        options: [
+                            "They are too expensive for most secondary schools.",
+                            "Students miss out on the mental development gained from building arguments themselves.",
+                            "Teachers no longer need to grade student assignments.",
+                            "AI tools always produce factually incorrect citations."
+                        ],
+                        correct: 1,
+                        explanation: "Paragraph 2 states that bypassing the struggle of structuring arguments causes students to 'forfeit the cognitive growth that genuine writing fosters.'"
+                    },
+                    {
+                        id: "q2",
+                        type: "Use of English (Grammar)",
+                        question: "2. Not only _______ personalized feedback, but it also identifies recurring grammatical patterns.",
+                        options: [
+                            "AI tutors provide",
+                            "do AI tutors provide",
+                            "AI tutors are providing",
+                            "provided AI tutors"
+                        ],
+                        correct: 1,
+                        explanation: "Negative adverbials like 'Not only' at the beginning of a sentence trigger subject-auxiliary inversion ('do AI tutors provide')."
+                    },
+                    {
+                        id: "q3",
+                        type: "Inference",
+                        question: "3. How are progressive schools responding to generative AI?",
+                        options: [
+                            "By banning all computers from examination halls permanently.",
+                            "By redesigning assessments to verify authentic student understanding.",
+                            "By allowing AI to grade final national exams.",
+                            "By eliminating essay writing from the curriculum."
+                        ],
+                        correct: 1,
+                        explanation: "Paragraph 3 notes schools are 'emphasizing oral defenses, in-class synthesis, and transparent AI citation rather than outright prohibition.'"
+                    }
+                ]
+            }
+        ];
+
+        // --- 3. DATASET: ESSAY PROMPTS & SAMPLE ---
+        const essayPrompts = [
+            `"While artificial intelligence tools offer unprecedented convenience for secondary school students, over-reliance on them threatens critical thinking skills." To what extent do you agree or disagree with this statement? Support your argument with clear reasons and relevant examples.`,
+            `"Investing in solar and renewable energy infrastructure is the most vital step Bahrain can take to secure long-term economic sustainability." Discuss both views and give your own opinion.`,
+            `Your school principal has asked student leaders to write a formal report evaluating the impact of smartphone restrictions during school hours and recommending improvements for next semester.`
+        ];
+
+        const sampleBandAEssay = `In recent years, the rapid integration of generative artificial intelligence into education has sparked intense debate regarding its impact on adolescent cognitive development. While I acknowledge that automated tools provide valuable scaffolding for brainstorming and language refinement, I largely agree that uncritical dependence on them poses a substantial threat to students' independent critical thinking.
+
+Proponents of educational AI rightly emphasize its capacity to democratize personalized tutoring. When utilized judiciously, digital assistants can clarify complex grammatical structures or offer immediate formative feedback, thereby empowering learners to bridge knowledge gaps outside the classroom. Furthermore, familiarity with emerging technologies is undeniably an imperative for future university and career readiness.
+
+Nevertheless, genuine intellectual maturity is forged through the rigorous process of evaluating evidence, synthesizing competing perspectives, and articulating original arguments. If students routinely delegate the drafting process to algorithms, they bypass the productive struggle required to develop analytical resilience. Over time, this reliance risks eroding their ability to construct coherent reasoning under timed examination conditions where digital aids are prohibited.
+
+In conclusion, although artificial intelligence serves as a powerful supplementary resource, it cannot replace active human inquiry. Secondary schools must therefore establish clear pedagogical boundaries that harness AI for feedback while preserving authentic, independent writing and critical analysis.`;
+
+        // --- 4. DATASET: C1 FLASHCARDS ---
+        const flashcards = [
+            { word: "Exacerbate", phonetic: "/ɪɡˈzæs.ə.beɪt/", cat: "Academic Verb • C1", arabic: "يُفاقم / يزيد الأمر سوءاً", def: "To make a problem, bad situation, or negative feeling worse.", example: "Unchecked urban sprawl can exacerbate traffic congestion and strain municipal infrastructure." },
+            { word: "Mitigate", phonetic: "/ˈmɪt.ɪ.ɡeɪt/", cat: "Academic Verb • C1", arabic: "يُخفف / يحد من", def: "To make something less severe, serious, or harmful.", example: "Planting coastal mangroves helps mitigate the impact of rising sea levels in Bahrain." },
+            { word: "Notwithstanding", phonetic: "/ˌnɒt.wɪðˈstæn.dɪŋ/", cat: "Cohesive Linker • C1", arabic: "على الرغم من ذلك", def: "In spite of; nevertheless (used to introduce a contrasting point formally).", example: "Notwithstanding initial budget constraints, the renewable energy initiative succeeded ahead of schedule." },
+            { word: "Ubiquitous", phonetic: "/juːˈbɪk.wɪ.təs/", cat: "Academic Adjective • C1", arabic: "واسع الانتشار / موجود في كل مكان", def: "Present, appearing, or found everywhere.", example: "Smartphones have become ubiquitous among Grade 12 students, reshaping daily communication." },
+            { word: "Catalyst", phonetic: "/ˈkæt.əl.ɪst/", cat: "Academic Noun • C1", arabic: "عامل محفز", def: "A person or thing that precipitates an event or positive change.", example: "Bahrain's Economic Vision 2030 acts as a catalyst for youth entrepreneurship and innovation." },
+            { word: "Detrimental", phonetic: "/ˌdet.rɪˈmen.təl/", cat: "Academic Adjective • C1", arabic: "ضار / سلبي", def: "Tending to cause harm or damage.", example: "Sleep deprivation during exam season has a detrimental effect on memory retention." },
+            { word: "Pragmatic", phonetic: "/præɡˈmæt.ɪk/", cat: "Academic Adjective • C1", arabic: "عملي / واقعي", def: "Dealing with things sensibly and realistically rather than theoretically.", example: "Policymakers adopted a pragmatic approach to balancing economic growth with environmental protection." },
+            { word: "Corroborate", phonetic: "/kəˈrɒb.ə.reɪt/", cat: "Academic Verb • C1", arabic: "يؤيد / يدعم بالأدلة", def: "Confirm or give support to a statement, theory, or finding.", example: "Recent clinical studies corroborate the link between regular reading and expanded vocabulary." }
+        ];
+
+        // --- 5. NAVIGATION & THEME MANAGEMENT ---
+        function switchTab(tabId) {
+            // Hide all views
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            // Show target view
+            const target = document.getElementById(`view-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            // Update desktop & mobile nav button active styles
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const isTarget = btn.getAttribute('data-tab') === tabId;
+                if (btn.closest('nav')) {
+                    // Desktop pills
+                    btn.className = isTarget
+                        ? 'nav-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-white dark:bg-slate-900 text-bahrain-crimson dark:text-amber-400 shadow-sm'
+                        : 'nav-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+                } else {
+                    // Mobile pills
+                    btn.className = isTarget
+                        ? 'nav-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-bahrain-crimson text-white'
+                        : 'nav-tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-600 dark:text-slate-300';
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            localStorage.setItem('bqa-theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            document.getElementById('toast-message').textContent = msg;
+            banner.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                banner.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        function addXP(amount, reason) {
+            state.xp += amount;
+            document.getElementById('xp-display').textContent = `${state.xp.toLocaleString()} XP`;
+            const pct = Math.min(100, Math.round((state.xp % 1000) / 10));
+            document.getElementById('xp-bar').style.width = `${pct}%`;
+            showToast(`+${amount} XP • ${reason}`);
+        }
+
+        // --- 6. COUNTDOWN TIMER LOGIC ---
+        function toggleDateEditor() {
+            document.getElementById('date-editor-box').classList.toggle('hidden');
+        }
+
+        function saveExamDate() {
+            const input = document.getElementById('custom-exam-date').value;
+            if (input) {
+                state.examDate = input;
+                updateCountdown();
+                toggleDateEditor();
+                showToast("National Exam countdown updated!");
+            }
+        }
+
+        function updateCountdown() {
+            const target = new Date(state.examDate + "T08:00:00");
+            const now = new Date();
+            const diff = Math.max(0, target - now);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+
+            document.getElementById('cd-days').textContent = days;
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('exam-date-label').textContent = `Target: ${target.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} • Manama, BH`;
+        }
+
+        // --- 7. DASHBOARD CHECKLIST ---
+        function renderChecklist() {
+            const ul = document.getElementById('focus-checklist');
+            ul.innerHTML = '';
+            let doneCount = 0;
+
+            state.checklist.forEach(item => {
+                if (item.done) doneCount++;
+                const li = document.createElement('li');
+                li.className = `flex items-center justify-between gap-3 p-3 rounded-xl border transition-all cursor-pointer ${
+                    item.done 
+                        ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200/70 dark:border-emerald-800/40' 
+                        : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200/70 dark:border-slate-700/70 hover:border-bahrain-crimson/40'
+                }`;
+                li.onclick = () => toggleChecklistItem(item.id);
+                li.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-md flex items-center justify-center border ${
+                            item.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'
+                        }">
+                            ${item.done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium ${item.done ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${item.text}</span>
+                    </div>
+                `;
+                ul.appendChild(li);
+            });
+
+            document.getElementById('checklist-progress').textContent = `${doneCount}/${state.checklist.length} Done`;
+            lucide.createIcons();
+        }
+
+        function toggleChecklistItem(id) {
+            const item = state.checklist.find(i => i.id === id);
+            if (item) {
+                item.done = !item.done;
+                if (item.done) addXP(50, "Milestone Completed");
+                renderChecklist();
+            }
+        }
+
+        function addChecklistItem(e) {
+            e.preventDefault();
+            const input = document.getElementById('new-task-input');
+            const text = input.value.trim();
+            if (!text) return;
+            state.checklist.push({ id: Date.now(), text, done: false });
+            input.value = '';
+            renderChecklist();
+        }
+
+        // --- 8. READING & GRAMMAR EXAM SIMULATOR ---
+        function loadPassage(index) {
+            state.currentPassageIdx = Number(index);
+            state.userAnswers = {};
+            closeVocabPopover();
+
+            const p = passages[state.currentPassageIdx];
+            document.getElementById('passage-tag').textContent = p.tag;
+            document.getElementById('passage-title').textContent = p.title;
+            document.getElementById('passage-body').innerHTML = p.paragraphs.map(para => `<p>${para}</p>`).join('');
+            document.getElementById('quiz-score-pill').classList.add('hidden');
+
+            const qContainer = document.getElementById('questions-container');
+            qContainer.innerHTML = p.questions.map((q, qIdx) => `
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-3" id="q-block-${q.id}">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-bahrain-gold">${q.type}</span>
+                    </div>
+                    <p class="font-semibold text-sm text-slate-900 dark:text-white">${q.question}</p>
+                    <div class="space-y-2">
+                        ${q.options.map((opt, optIdx) => `
+                            <label onclick="selectOption('${q.id}', ${optIdx})" id="opt-${q.id}-${optIdx}" class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-bahrain-crimson transition-all text-xs sm:text-sm">
+                                <input type="radio" name="${q.id}" class="text-bahrain-crimson focus:ring-bahrain-crimson">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="exp-${q.id}" class="hidden p-3 rounded-xl text-xs leading-relaxed"></div>
+                </div>
+            `).join('');
+        }
+
+        function showVocab(wordKey) {
+            const p = passages[state.currentPassageIdx];
+            const info = p.vocab[wordKey];
+            if (!info) return;
+
+            document.getElementById('vp-word').textContent = wordKey;
+            document.getElementById('vp-pos').textContent = info.pos;
+            document.getElementById('vp-arabic').textContent = info.arabic;
+            document.getElementById('vp-def').textContent = info.def;
+            document.getElementById('vp-tip').textContent = `💡 BQA Exam Tip: ${info.tip}`;
+
+            const pop = document.getElementById('vocab-popover');
+            pop.classList.remove('hidden');
+            pop.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeVocabPopover() {
+            document.getElementById('vocab-popover').classList.add('hidden');
+        }
+
+        function selectOption(qId, optIdx) {
+            state.userAnswers[qId] = optIdx;
+        }
+
+        function gradeExam() {
+            const p = passages[state.currentPassageIdx];
+            let score = 0;
+
+            p.questions.forEach(q => {
+                const chosen = state.userAnswers[q.id];
+                const expBox = document.getElementById(`exp-${q.id}`);
+                expBox.classList.remove('hidden');
+
+                // Reset option styles
+                q.options.forEach((_, idx) => {
+                    const el = document.getElementById(`opt-${q.id}-${idx}`);
+                    el.classList.remove('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40', 'border-red-500', 'bg-red-50', 'dark:bg-red-950/40');
+                });
+
+                const correctEl = document.getElementById(`opt-${q.id}-${q.correct}`);
+                correctEl.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40');
+
+                if (chosen === q.correct) {
+                    score++;
+                    expBox.className = "p-3 rounded-xl text-xs leading-relaxed bg-emerald-100/80 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-200";
+                    expBox.innerHTML = `<strong>✓ Correct!</strong> ${q.explanation}`;
+                } else {
+                    if (chosen !== undefined) {
+                        const wrongEl = document.getElementById(`opt-${q.id}-${chosen}`);
+                        wrongEl.classList.add('border-red-500', 'bg-red-50', 'dark:bg-red-950/40');
+                    }
+                    expBox.className = "p-3 rounded-xl text-xs leading-relaxed bg-red-100/80 text-red-900 dark:bg-red-950/70 dark:text-red-200";
+                    expBox.innerHTML = `<strong>✕ Review Needed:</strong> ${q.explanation}`;
+                }
+            });
+
+            const pill = document.getElementById('quiz-score-pill');
+            pill.textContent = `Score: ${score}/${p.questions.length}`;
+            pill.classList.remove('hidden');
+
+            if (score >= p.questions.length - 1) {
+                confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+                addXP(100, "Band A Reading Score!");
+            } else {
+                addXP(40, "Practice Paper Completed");
+            }
+        }
+
+        function resetExam() {
+            loadPassage(state.currentPassageIdx);
+        }
+
+        // --- 9. AI ESSAY & WRITING STUDIO ---
+        function changeEssayPrompt(idx) {
+            document.getElementById('essay-prompt-text').textContent = essayPrompts[Number(idx)];
+        }
+
+        function updateEssayStats() {
+            const text = document.getElementById('essay-editor').value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            const sentences = text ? text.split(/[.!?]+/).filter(s => s.trim().length > 0).length : 0;
+
+            document.getElementById('word-count').textContent = words;
+            document.getElementById('sentence-count').textContent = sentences;
+        }
+
+        function insertBandASample() {
+            document.getElementById('essay-prompt-select').value = "0";
+            changeEssayPrompt(0);
+            document.getElementById('essay-editor').value = sampleBandAEssay;
+            updateEssayStats();
+            showToast("Loaded Band-A Exemplar Essay");
+        }
+
+        function clearEssay() {
+            document.getElementById('essay-editor').value = '';
+            updateEssayStats();
+            document.getElementById('essay-feedback-placeholder').classList.remove('hidden');
+            document.getElementById('essay-feedback-results').classList.add('hidden');
+        }
+
+        function analyzeEssay() {
+            const text = document.getElementById('essay-editor').value.trim();
+            const words = text ? text.split(/\s+/) : [];
+            const wordCount = words.length;
+
+            if (wordCount < 30) {
+                showToast("Please write at least 30 words (or load the sample) to evaluate.");
+                return;
+            }
+
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
+            const avgSentLen = Math.round(wordCount / Math.max(1, sentences.length));
+
+            // Detect BQA Cohesive Linkers & C1 Lexis
+            const linkersList = ['however', 'furthermore', 'moreover', 'consequently', 'nevertheless', 'conversely', 'notwithstanding', 'therefore', 'although', 'whereas', 'in conclusion'];
+            const c1VocabList = ['unprecedented', 'cognitive', 'scaffolding', 'democratize', 'imperative', 'synthesizing', 'articulating', 'eroding', 'supplementary', 'mitigate', 'exacerbate', 'paradigm', 'resilience', 'judiciously'];
+
+            const lowerText = text.toLowerCase();
+            const linkersFound = linkersList.filter(l => lowerText.includes(l)).length;
+            const vocabFound = c1VocabList.filter(v => lowerText.includes(v)).length;
+
+            // Calculate simulated BQA score
+            let score = 55;
+            if (wordCount >= 220) score += 18;
+            else if (wordCount >= 120) score += 10;
+            score += Math.min(12, linkersFound * 3);
+            score += Math.min(15, vocabFound * 3);
+            score = Math.min(98, score);
+
+            let band = "Band C (4/6)";
+            let advice = "Expand your body paragraphs to reach the 250-word BQA target and incorporate more formal transition markers.";
+
+            if (score >= 85) {
+                band = "Band A (6/6)";
+                advice = "Outstanding command of academic register, cohesive devices, and complex sentence structures. Ready for National Exam distinction.";
+                confetti({ particleCount: 65, spread: 55, origin: { y: 0.7 } });
+            } else if (score >= 72) {
+                band = "Band B (5/6)";
+                advice = "Solid structure and clear thesis. Upgrade everyday verbs to C1 academic alternatives (e.g., 'reduce' → 'mitigate') to reach Band A.";
+            }
+
+            document.getElementById('essay-feedback-placeholder').classList.add('hidden');
+            document.getElementById('essay-feedback-results').classList.remove('hidden');
+
+            document.getElementById('eval-band').textContent = band;
+            document.getElementById('eval-score').textContent = `${score}%`;
+            document.getElementById('eval-linkers').textContent = `${linkersFound} detected`;
+            document.getElementById('eval-vocab').textContent = `${vocabFound} C1 terms`;
+            document.getElementById('eval-sent-len').textContent = `${avgSentLen} words`;
+            document.getElementById('eval-advice').textContent = advice;
+
+            addXP(75, "Essay Evaluated by BQA Rubric");
+        }
+
+        // --- 10. 3D FLASHCARDS LOGIC ---
+        function renderFlashcard() {
+            const card = flashcards[state.currentCardIdx];
+            state.isCardFlipped = false;
+            document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+
+            document.getElementById('card-counter').textContent = `Card ${state.currentCardIdx + 1} of ${flashcards.length}`;
+            document.getElementById('fc-category').textContent = card.cat;
+            document.getElementById('fc-word').textContent = card.word;
+            document.getElementById('fc-phonetic').textContent = card.phonetic;
+
+            document.getElementById('fc-word-back').textContent = card.word;
+            document.getElementById('fc-arabic').textContent = card.arabic;
+            document.getElementById('fc-def').textContent = card.def;
+            document.getElementById('fc-example').textContent = `"${card.example}"`;
+        }
+
+        function flipFlashcard() {
+            state.isCardFlipped = !state.isCardFlipped;
+            const inner = document.getElementById('flashcard-inner');
+            if (state.isCardFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function nextCard() {
+            state.currentCardIdx = (state.currentCardIdx + 1) % flashcards.length;
+            renderFlashcard();
+        }
+
+        function prevCard() {
+            state.currentCardIdx = (state.currentCardIdx - 1 + flashcards.length) % flashcards.length;
+            renderFlashcard();
+        }
+
+        function markCardStatus(mastered) {
+            if (mastered) {
+                state.masteredVocab = Math.min(50, state.masteredVocab + 1);
+                document.getElementById('mastered-vocab-badge').textContent = `${state.masteredVocab}/50 Mastered`;
+                addXP(25, "C1 Word Mastered");
+            } else {
+                showToast("Added to Spaced-Repetition Review Queue");
+            }
+            nextCard();
+        }
+
+        // --- 11. EXAM SIMULATOR COUNTDOWN TIMER ---
+        let examSeconds = 25 * 60;
+        setInterval(() => {
+            if (examSeconds > 0) {
+                examSeconds--;
+                const m = Math.floor(examSeconds / 60);
+                const s = examSeconds % 60;
+                const el = document.getElementById('exam-timer');
+                if (el) el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }
+        }, 1000);
+
+        // --- 12. BOOTSTRAP ON LOAD ---
+        window.addEventListener('DOMContentLoaded', () => {
+            // Apply saved theme
+            if (localStorage.getItem('bqa-theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+
+            document.getElementById('custom-exam-date').value = state.examDate;
+            updateCountdown();
+            setInterval(updateCountdown, 60000);
+
+            renderChecklist();
+            loadPassage(0);
+            renderFlashcard();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

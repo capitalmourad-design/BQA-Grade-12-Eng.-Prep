@@ -1,0 +1,6 @@
+{
+  "name": "BQA Grade 12 English Prep",
+  "description": "Bahrain National Exam preparation portal featuring a Bento-grid dashboard, split-screen reading and grammar simulator, essay studio, 3D flashcards, and Band A–C rubric guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
